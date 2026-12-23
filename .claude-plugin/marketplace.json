@@ -1,0 +1,5 @@
+{
+  "name": "bagmade",
+  "owner": { "name": "Bagmade Apps" },
+  "plugins": [{ "name": "last-look", "source": "./", "description": "Checks what Claude is about to make public, and stops it when your private words, home folder or keys are in there." }]
+}

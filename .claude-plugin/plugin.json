@@ -1,0 +1,9 @@
+{
+  "name": "last-look",
+  "version": "0.1.0",
+  "description": "Checks what Claude is about to make public, and stops it when your private words, home folder or keys are in there.",
+  "author": { "name": "Bagmade Apps", "url": "https://github.com/Devx-rgb-cmd" },
+  "homepage": "https://github.com/Devx-rgb-cmd/last-look",
+  "license": "MIT",
+  "keywords": ["privacy", "secrets", "git", "push", "publish"]
+}
