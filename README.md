@@ -2,6 +2,8 @@
 
 A Claude Code plugin that checks what Claude is about to make public, and stops it when something private is in there.
 
+![An example with made-up names: Claude runs git push, and Last Look stops it because a private word is in src/config.js and the home folder's name is in notes.md](.claude-plugin/preview.png)
+
 Key scanners look for keys. They don't know your surname, your town, your client's name or the project you promised not to mention. Last Look checks for the words you give it, for your home folder's name (`C:\Users\yourname` ends up in more repositories than you'd think), and for common keys.
 
 ## Install
