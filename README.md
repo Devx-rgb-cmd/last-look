@@ -52,8 +52,9 @@ Last Look stopped this push before it left the computer. 2 private things found:
 
 | When Claude runs | It reads |
 | --- | --- |
-| `git push`, `gh repo create --push` | Every commit on the current branch that no remote has yet: added lines, file names, messages and authors |
-| `npm`, `pnpm`, `yarn` or `bun publish` | The files `npm pack` says would be in the package |
+| `git push`, `gh repo create --push` | Every commit it sends that this remote doesn't have yet: added lines, new file names, messages and authors, and the names and messages of branches and tags |
+| `git commit ... && git push` on one line | What that commit is about to hold, too |
+| `npm`, `pnpm`, `yarn` or `bun publish` | The files `npm pack` says would be in the package, and their names |
 | `gh gist create` | The files in the gist |
 | `gh pr`, `gh issue` and `gh release` | The text in the command, or the file it names |
 
@@ -61,7 +62,11 @@ The keys it knows: AWS, GitHub, Anthropic, OpenAI, Google, Slack, live Stripe ke
 
 ## What it doesn't do
 
-It only sees commands Claude runs through its Bash and PowerShell tools. A script that pushes, an MCP tool that posts, or a push you type in another window goes past it. It checks the branch you're on, so `git push --all` can send branches it hasn't read. It reads text, so it won't find your name in a picture.
+It only sees commands Claude runs through its Bash and PowerShell tools. A script or a git alias that pushes, an MCP tool that posts, or a push you type in another window goes past it. It reads text, so it won't find your name in a picture. Of a binary file it reads the first 4 MB, and only for words of six letters or more, because short ones turn up there by chance.
+
+A word is found whole: `Rivertown` is not found in `RivertownOffice` or `rivertownship`, or when it is cut in two by a line break. A phrase is found with spaces, dots, dashes or a line break between its words, but not run together, so add `jomarsh` as well if you use it.
+
+The first push to a new remote reads the whole history, since all of it is new there. When it can't check something, such as a folder only the shell knows (`cd "$SITE" && git push`), it stops the push and says so.
 
 It is a last look before the door. Keep using your host's own secret scanning too.
 
@@ -74,6 +79,9 @@ The list is kept in Claude Code's plugin storage on your computer. The plugin ma
 ```
 claude plugin validate .
 claude plugin test .
+node --import ./tests/real-git/resolve.mjs tests/real-git/run.mjs
 ```
+
+The last one makes throwaway repositories and really pushes between them. It needs Node 22.18 or later, and takes a few minutes.
 
 Made by Bagmade Apps with AI help. MIT license.
