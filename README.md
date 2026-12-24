@@ -66,7 +66,7 @@ It only sees commands Claude runs through its Bash and PowerShell tools. A scrip
 
 A word is found whole: `Rivertown` is not found in `RivertownOffice` or `rivertownship`, or when it is cut in two by a line break. A phrase is found with spaces, dots, dashes or a line break between its words, but not run together, so add `jomarsh` as well if you use it.
 
-The first push to a new remote reads the whole history, since all of it is new there. When it can't check something, such as a folder only the shell knows (`cd "$SITE" && git push`), it stops the push and says so.
+The first push to a new remote reads the whole history, since all of it is new there. `git push --tags` reads every tag again, so an old public tag with a private word in it stops that push each time. When it can't check something, such as a folder only the shell knows (`cd "$SITE" && git push`), it stops the push and says so.
 
 It is a last look before the door. Keep using your host's own secret scanning too.
 
